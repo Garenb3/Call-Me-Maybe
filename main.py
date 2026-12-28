@@ -17,6 +17,8 @@ def main():
         print(f"JSON Decoding Error: Caught malformed JSON file")
     except ValidationError as e:
         print(e.errors()[0]["msg"].replace("Value error, ", ""))
+    except ValueError as e:
+        print(str(e))
     print(defs)
 
 

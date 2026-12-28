@@ -30,14 +30,3 @@ class FunctionCall(BaseModel):
     prompt: str
     name: str
     parameters: dict[str, Any]
-
-def definition_parser(data_path: Path) -> list[FunctionDefinition]:
-    defs: list[FunctionDefinition] = []
-    with open(data_path, "r") as f:
-        data = json.load(f)
-        if not isinstance(data, list):
-            raise ValueError("Expected a list of function definitions")
-    for item in data:
-        definition = FunctionDefinition.model_validate(item)
-        defs.append(definition)
-    return defs
