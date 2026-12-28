@@ -12,7 +12,7 @@ def definition_parser(data_path: Path) -> list[FunctionDefinition]:
             raise ValueError("Expected a list of function definitions")
     names: set = set()
     for item in data:
-        defi----------nition = FunctionDefinition.model_validate(item)
+        definition = FunctionDefinition.model_validate(item)
         if definition.name in names:
             raise ValueError(
                 "Function names should be unique."
