@@ -23,7 +23,7 @@ class FunctionDefinition(BaseModel):
 
 
 class InputPrompt(BaseModel):
-    prompt: str
+    prompt: str = Field(min_length=1)
 
 
 class FunctionCall(BaseModel):
