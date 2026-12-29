@@ -30,5 +30,5 @@ def prompt_parser(data_path: Path) -> list[str]:
             raise ValueError("Expected a list of prompts")
     for item in data:
         prompt = InputPrompt.model_validate(item)
-        prompts.append(prompt)
+        prompts.append(prompt.prompt)
     return prompts
